@@ -1,0 +1,124 @@
+# Metadata draft for formal-proof registries such as Palomar.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Prepared for human review; do not submit automatically.
+version: "v0.4"
+
+project:
+  name: "Order-46 Descent and Sharpness Witness for the Five-Colour Triangle Threshold (Erdős Problem #1011)"
+  description: >-
+    Lean 4 formalization of the order-46 case for r = 5 of Erdős Problem #1011 using the verbatim
+    Erdos1011.thresholds definition from google-deepmind/formal-conjectures commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35. Unconditionally proves the 405-edge triangle-free
+    5-chromatic witness lower bound on Fin 46 (Five.Example.lower), the small-independence upper
+    bound at order 46 (Five.smallSides, via the cross-edge pricing theorem Five.surplus and
+    degree-sum bound Five.square_bound), and the one-step descent implication
+    426 ∈ Erdos1011.thresholds 5 47 → 406 ∈ Erdos1011.thresholds 5 46 (Five.descend). Conditionally
+    on the explicit hypothesis 426 ∈ Erdos1011.thresholds 5 47 (not imported; established externally
+    by Prabhav Agrawal's theorem Erdos1011.Five.exact_ge47 / PALOMAR-2026-11-28-000008), proves
+    IsLeast (Erdos1011.thresholds 5 46) 406 (Five.exact46). Orders 25..45 for r = 5 and the general
+    open Erdős Problem #1011 remain open.
+  authors:
+    - "Roland Toth"
+  responsible_maintainers:
+    - "Roland Toth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C15"]
+
+sources:
+  - title: "Erdős Problem #1011"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1011"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1011.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Source of the verbatim Erdos1011.thresholds definition in Five/Pin.lean, pinned at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35 (SHA-256 0bccc86aec1596385ff60a7140308ddd0f365b7e0725e478e4f7584e62297cb6)."
+  - title: "The five-colour triangle threshold from order 47"
+    contributors:
+      - name: "Prabhav Agrawal"
+        role: "author"
+    type: "other"
+    location: "https://github.com/prabhavag/erdos-1011-five-colour/blob/6cb08e892d89f24cc06ef20e1d5664482f6b8277/Solution.lean"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "External mathematical reference (PALOMAR-2026-11-28-000008) proving 426 ∈ Erdos1011.thresholds 5 47 as the n = 47 instance of n >= 47; not imported, supplied only as an explicit hypothesis to Five.descend and Five.exact46."
+  - title: "Some unsolved problems in graph theory and combinatorial analysis"
+    contributors:
+      - name: "Paul Erdős"
+        role: "author"
+    type: "paper"
+    location: "https://www.erdosproblems.com/1011"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Unconditional Lean 4 kernel-verified results: Five.Example.lower (405-edge triangle-free
+    5-chromatic witness on Fin 46), Five.smallSides (order-46 upper bound under independence
+    number <= 19), and Five.descend (426 ∈ Erdos1011.thresholds 5 47 → 406 ∈ Erdos1011.thresholds 5 46).
+    Conditional Lean 4 kernel-verified result: Five.exact46 proves
+    IsLeast (Erdos1011.thresholds 5 46) 406 given the explicit hypothesis
+    426 ∈ Erdos1011.thresholds 5 47. Orders 25..45 for r = 5 and the general Erdős Problem #1011
+    remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        AI-assisted proof search, Lean 4 formalization, independent cross-model blind mathematical
+        review, and independent cross-model blind Lean statement audit; mechanical verification via
+        lake build, leanchecker kernel replay, out-of-band axiom audit (tools/lean_gate.py and
+        tools/lean/GateAudit.lean), and independent Python finite checker (check.py).
+  notes: >-
+    Reviewed and authorized for publication by Roland Toth (rolottr).
+
+fidelity:
+  divergences: >-
+    Partial order-46 result for r = 5 (conditional on 426 ∈ Erdos1011.thresholds 5 47 for the
+    upper bound) rather than the full open Erdős Problem #1011. Erdos1011.thresholds is copied
+    byte-for-byte from FormalConjectures/ErdosProblems/1011.lean at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35 into Five/Pin.lean.
+
+review:
+  status: "reviewed"
+  reviewers: ["Independent cross-model blind mathematical review", "Independent cross-model blind Lean statement audit", "Roland Toth"]
+  notes: >-
+    Blind mathematical review (no objection found), blind Lean statement audit (pass), standalone
+    Python finite checker and negative-control self-tests (pass), and Lean 4 kernel replay plus
+    out-of-band axiom audit across all 44 declarations all passed.
+
+alignment:
+  namespace: "Five"
+  statements:
+    - source: "Conditional exact five-colour triangle threshold at order 46: IsLeast (Erdos1011.thresholds 5 46) 406 given 426 ∈ Erdos1011.thresholds 5 47"
+      lean: "Five.exact46"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Unconditional one-step descent: 426 ∈ Erdos1011.thresholds 5 47 → 406 ∈ Erdos1011.thresholds 5 46"
+      lean: "Five.descend"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Unconditional order-46 sharpness lower bound (405-edge triangle-free 5-chromatic witness)"
+      lean: "Five.Example.lower"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Unconditional order-46 upper bound under independence number <= 19"
+      lean: "Five.smallSides"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "General cross-edge surplus pricing bound for s >= 8"
+      lean: "Five.surplus"
+      module: "Five.Structure"
+      status: "proved"

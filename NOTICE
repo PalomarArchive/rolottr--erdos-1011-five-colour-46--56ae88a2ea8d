@@ -1,0 +1,26 @@
+Erdős Problem #1011 — Order-46 Descent and Sharpness Witness for the Five-Colour Triangle Threshold
+Copyright (c) 2026 Roland Toth (https://github.com/rolottr)
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party notice:
+
+Five/Pin.lean restates the namespace, open command, and `Erdos1011.thresholds` definition verbatim
+from google-deepmind/formal-conjectures:
+  https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean
+  Original file SHA-256: 0bccc86aec1596385ff60a7140308ddd0f365b7e0725e478e4f7584e62297cb6
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+  Modifications in Five/Pin.lean: imports narrowed to the two Mathlib graph modules required by
+  `thresholds`; open conjectures and unrelated declarations omitted. The `thresholds` definition
+  itself is preserved verbatim, followed by two local transfer lemmas (`upper_transfer` and
+  `lower_transfer`).
+
+External mathematical reference (not imported):
+
+The conditional specialization `Five.exact46` takes `426 ∈ Erdos1011.thresholds 5 47` as an
+explicit Lean hypothesis. That order-47 upper membership is the n = 47 case of the five-colour
+threshold theorem proved for all n >= 47 by Prabhav Agrawal (`Erdos1011.Five.exact_ge47` /
+`Erdos1011.Five.sharp_triangle_threshold` in prabhavag/erdos-1011-five-colour, commit
+6cb08e892d89f24cc06ef20e1d5664482f6b8277, Palomar Registry PALOMAR-2026-11-28-000008). No code
+from that repository is copied or imported here.
