@@ -2,22 +2,26 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Order-46 Descent and Sharpness Witness for the Five-Colour Triangle Threshold (Erdős Problem #1011)"
 type: software
-version: "0.1.0"
-date-released: "2026-12-20"
+version: "0.2.0"
+date-released: "2026-12-21"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-1011-five-colour-46"
 authors:
-  - given-names: "Roland"
-    family-names: "Toth"
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: nmartini.dev@gmail.com
     alias: "rolottr"
 abstract: >-
   Lean 4 kernel-verified descent and sharpness witness at order n = 46 for the r = 5 case of
   Erdős Problem #1011. Unconditionally proves the 405-edge triangle-free 5-chromatic witness
   lower bound (Five.Example.lower), the small-independence upper bound at order 46
-  (Five.smallSides), and the one-step descent implication 426 in Erdos1011.thresholds 5 47 ->
-  406 in Erdos1011.thresholds 5 46 (Five.descend). Conditionally on the explicit hypothesis
-  426 in Erdos1011.thresholds 5 47, proves IsLeast (Erdos1011.thresholds 5 46) 406
-  (Five.exact46). Orders 25..45 for r = 5 and the general open Erdős Problem #1011 remain open.
+  (Five.smallSides), the cross-edge pricing bound behind it (Five.surplus), and the one-step
+  descent implication 426 in Erdos1011.thresholds 5 47 -> 406 in Erdos1011.thresholds 5 46
+  (Five.descend). Conditionally on the explicit hypothesis 426 in Erdos1011.thresholds 5 47,
+  proves IsLeast (Erdos1011.thresholds 5 46) 406 (Five.exact46). The five headline theorems
+  are stated in Challenge.lean and proved in Solution.lean (version 0.2.0, Lean and Mathlib
+  v4.37.0) for registry comparison. Orders 25..45 for r = 5 and the general open Erdős
+  Problem #1011 remain open.
 keywords:
   - Erdős problems
   - Erdős #1011

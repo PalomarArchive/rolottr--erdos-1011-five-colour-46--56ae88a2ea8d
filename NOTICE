@@ -1,7 +1,8 @@
 Erdős Problem #1011 — Order-46 Descent and Sharpness Witness for the Five-Colour Triangle Threshold
-Copyright (c) 2026 Roland Toth (https://github.com/rolottr)
+Copyright 2026 Nicolas Fernando Martini
 
-This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+Original code, verification scripts, and Lean 4 proofs in this repository are
+licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Third-party notice:
 
@@ -11,10 +12,12 @@ from google-deepmind/formal-conjectures:
   Original file SHA-256: 0bccc86aec1596385ff60a7140308ddd0f365b7e0725e478e4f7584e62297cb6
   Copyright 2026 The Formal Conjectures Authors.
   Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
-  Modifications in Five/Pin.lean: imports narrowed to the two Mathlib graph modules required by
-  `thresholds`; open conjectures and unrelated declarations omitted. The `thresholds` definition
+  Modifications in Five/Pin.lean: the `module` header and `public import` lines of Lean's module
+  system were added, imports were narrowed to the two Mathlib graph modules required by
+  `thresholds`, and the open conjecture declarations were omitted. The `thresholds` definition
   itself is preserved verbatim, followed by two local transfer lemmas (`upper_transfer` and
-  `lower_transfer`).
+  `lower_transfer`). `Challenge.lean` repeats the definition word for word so that it depends on
+  Mathlib only.
 
 External mathematical reference (not imported):
 

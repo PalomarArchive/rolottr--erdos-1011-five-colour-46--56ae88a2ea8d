@@ -1,0 +1,304 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Order-46 Five-Colour Triangle Threshold: Descent and Sharpness Witness (Erdős Problem #1011)"
+  description: >-
+    Erdős Problem #1011 asks for f_r(n), the least number of edges that forces a
+    triangle in every n-vertex graph of chromatic number at least r; in Lean the
+    set of such thresholds is Erdos1011.thresholds r n, the definition of
+    google-deepmind/formal-conjectures at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35, taken byte for byte. The general
+    problem is open and is not claimed. This entry proves in Lean 4 (Mathlib only)
+    five statements for r = 5 at and below order 46: surplus, a cross-edge
+    pricing bound for a triangle-free graph with a maximal pair of disjoint
+    independent sets (at most |P||Q| + s(s - 4) - 1 edges leave the remainder R
+    of size s at least 8); smallSides, the upper bound of 405 edges at order 46
+    when every independent set has at most 19 vertices; descend, the one-step
+    descent 426 in T(5, 47) implies 406 in T(5, 46); Example.lower, the lower
+    bound 406 at order 46 from an explicit 405-edge triangle-free
+    5-chromatic graph on 46 vertices; and exact46, which combines the two into
+    IsLeast (thresholds 5 46) 406 under the explicit hypothesis
+    426 in T(5, 47). That hypothesis is the order-47 case of the five-colour
+    theorem proved for all n at least 47 by Prabhav Agrawal (Palomar
+    PALOMAR-2026-11-28-000008); it is not imported. The orders 25 to 45 for
+    r = 5 remain open.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C15"]
+
+sources:
+  - title: "Order-46 descent and sharpness witness for the five-colour triangle threshold: the proof formalized in this repository"
+    type: "original-proof"
+    relationship: "other"
+    location: "Statement.md, Five/Pin.lean, Five/Structure.lean, Challenge.lean, Solution.lean"
+    note: >-
+      The informal account is Statement.md; the Lean proofs are in
+      Five/Structure.lean, over the pinned definition in Five/Pin.lean, with
+      the five compared theorems declared in Solution.lean over their backing
+      theorems. The argument is a cross-edge pricing lemma for a maximal pair
+      of independent sets (Five.surplus), a degree-sum inequality
+      (Five.square_bound) applied at order 46 with small sides
+      (Five.smallSides), a one-vertex extension argument (Five.descend) and an
+      explicit Mycielski-type witness graph (Five.Example). It is ours and is
+      not taken from the sources listed below. The descent and the witness
+      bound are unconditional; the exact threshold at order 46
+      (Five.exact46) is conditional on 426 in thresholds 5 47. The problem of
+      determining f_r(n) in general, and f_5(n) for 25 <= n <= 45, was not
+      solved in the sources listed (checked on 20 December 2026 across
+      erdosproblems.com, google-deepmind/formal-conjectures, the Palomar
+      Registry, arXiv, GitHub and web search). This was not a full literature
+      search, so novelty beyond these sources is not established.
+  - title: "Erdős Problem #1011"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1011"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Statement of the problem of determining f_r(n), attributed to Erdős
+      (1971), and the page's overview of known cases and bounds.
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1011.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the definition Erdos1011.thresholds, pinned at commit
+      ecc6eb8fff91580c0a16ad135adae1d1323b2c35 (file SHA-256
+      0bccc86aec1596385ff60a7140308ddd0f365b7e0725e478e4f7584e62297cb6), from
+      the namespace line to the end of the definition reproduced byte for byte
+      in Five/Pin.lean and repeated in Challenge.lean. The open problem
+      erdos_1011 itself is not claimed. The repository does not import
+      formal-conjectures.
+  - title: "The five-colour triangle threshold from order 47 (prabhavag/erdos-1011-five-colour, Solution.lean)"
+    contributors:
+      - name: "Prabhav Agrawal"
+        role: "author"
+    type: "other"
+    location: "https://github.com/prabhavag/erdos-1011-five-colour/blob/6cb08e892d89f24cc06ef20e1d5664482f6b8277/Solution.lean"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lean 4 formalization (Palomar Registry PALOMAR-2026-11-28-000008) proving
+      f_5(n) = floor((n - 6)^2 / 4) + 6 for all n >= 47, whose n = 47 case is
+      426 in Erdos1011.thresholds 5 47. That membership is the explicit
+      hypothesis of Five.descend and Five.exact46 here. Not imported, not
+      combined with this entry in Lean, and not checked by us.
+  - title: "Some unsolved problems in graph theory and combinatorial analysis"
+    contributors:
+      - name: "Paul Erdős"
+        role: "author"
+    type: "paper"
+    location: "https://www.erdosproblems.com/1011"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      P. Erdős, Combinatorial Mathematics and its Applications (Proc. Conf.,
+      Oxford, 1969), Academic Press (1971), 97-109, reference [Er71] of the
+      problem page; posed the problem.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean"
+    relationship: "builds-on"
+    note: >-
+      The definition Erdos1011.thresholds is reproduced byte for byte and not
+      imported. The open problem erdos_1011, and its cases at orders 25 to 45
+      for r = 5, stay open.
+  - id: "https://github.com/prabhavag/erdos-1011-five-colour"
+    relationship: "builds-on"
+    note: >-
+      Its theorem for all n >= 47 (PALOMAR-2026-11-28-000008) is, at n = 47,
+      the hypothesis 426 in thresholds 5 47 of Five.exact46 and
+      Five.descend. Not imported; the combination is left to the reader of the
+      two statements, and that repository was not checked by us.
+  - id: "https://github.com/KitaKen1/erdos-1011-lean"
+    relationship: "independent"
+    note: >-
+      Lean 4 formalization of f_5(n) for n >= 80 and of the r = 4 case.
+      Independent of this entry; not imported and not checked by us.
+
+status:
+  scope: >-
+    Five compared theorems, stated in Challenge.lean and proved in
+    Solution.lean from backing theorems of Five/Structure.lean:
+    Five.surplus (surplus_thm), Five.smallSides (smallSides_thm),
+    Five.descend (descend_thm), Five.Example.lower (lower_thm) and
+    Five.exact46 (exact46_thm). Zero sorry in Solution.lean and in every file
+    it imports, zero native_decide, standard axioms only; the five sorry in
+    Challenge.lean are the deliberate statement holes. Thirty-nine further
+    theorems (the pricing lemmas, the degree-sum bound, the witness graph and
+    its three properties) are proved in Five/Pin.lean and Five/Structure.lean
+    and are not part of the Comparator configuration. The result is a partial
+    result for one coefficient of one open problem: Five.exact46 is
+    conditional on 426 in Erdos1011.thresholds 5 47 (proved elsewhere, not
+    imported), f_5(n) for 25 <= n <= 45 and the general Erdős Problem #1011
+    are not addressed and remain open, and the entry is only about r = 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent Lean 4 formalization workflow set up and supervised by the author"
+      tool_setup: >-
+        AI agents wrote the mathematical argument, the Lean 4 proofs and the
+        Python verification scripts, with local lake builds, leanchecker kernel
+        replay and the out-of-band axiom audit (tools/lean_gate.py and
+        tools/lean/GateAudit.lean); independent blind reviews by other agents
+        are recorded below. A GLM 5.4 session (version 0.2.0) ported the
+        project from Lean and Mathlib v4.34.1 to v4.37.0 and to the module
+        system, added the Challenge/Solution pair, comparator.json, the
+        preflight workflow and this file, and corrected the author metadata.
+        The kernel checks, not the agents, are what the results rest on.
+      prompting_notes: >-
+        The work was done in an Erdős-problem campaign by several agents with
+        a coordinating agent. The author set up and supervised the campaign
+        and decided on publication. The Lean proofs and the scripts were
+        written by the agents.
+  notes: >-
+    All proof obligations of Solution.lean and of the two files it imports are
+    checked by Lean's kernel. The match of the upstream definition is a
+    byte-for-byte comparison of Five/Pin.lean against the pinned file (SHA-256
+    digest in NOTICE), not a Lean proof; the statement identity between
+    Challenge.lean, Solution.lean and the backing theorems is a text
+    comparison made by tools/check_statements.py, and the types of the five
+    public theorems are checked in the kernel by tools/lean/CheckStatement.lean.
+
+fidelity:
+  divergences: >-
+    The entry proves the order-46 case for r = 5 only. Its main statement
+    Five.exact46, IsLeast (thresholds 5 46) 406, takes 426 in thresholds 5 47
+    as an explicit hypothesis instead of importing the order-47 theorem; the
+    unconditional content is the descent (Five.descend), the lower bound
+    (Five.Example.lower), the small-sides upper bound (Five.smallSides) and the
+    pricing lemma (Five.surplus). The general Erdős Problem #1011, its
+    statement erdos_1011 in the upstream file, and f_5(n) for 25 <= n <= 45
+    stay open. The definition Erdos1011.thresholds is reproduced byte for byte
+    from FormalConjectures/ErdosProblems/1011.lean at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35; the repository does not bridge
+    the statement to the FormalConjectures environment in Lean. The project
+    definitions Ind, nb, cut, hit, Exp, Cost and NoTwo are restated in
+    Challenge.lean rather than imported; the text is identical to
+    Five/Structure.lean.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent cross-model blind mathematical review"
+    - "Independent cross-model blind Lean statement audit"
+  notes: >-
+    Blind mathematical review (no objection found) and a blind Lean statement
+    audit (pass) are recorded for version 0.1.0, together with a standalone
+    Python finite checker with negative-control self-tests (check.py). The
+    mechanical checks are lake build, leanchecker kernel replay of every local
+    module, the out-of-band axiom audit of all 44 declarations of the proof
+    modules and of the five public theorems (tools/lean_gate.py), the
+    Challenge/Solution statement identity (tools/check_statements.py) and the
+    kernel type check of the five public theorems (tools/lean/CheckStatement.lean).
+    The author reviewed the result and authorized publication. The version
+    0.2.0 port to Lean v4.37.0 and the Challenge/Solution pair were checked by
+    the same mechanical gate; no separate agent statement check was made of
+    them. No human expert has reviewed the Lean source.
+
+alignment:
+  namespace: "Five"
+  statements:
+    - source: "IsLeast (thresholds 5 46) 406, given 426 in thresholds 5 47"
+      lean: "Five.exact46"
+      module: "Solution"
+      status: "proved"
+      note: "Applies exact46_thm (Five/Structure.lean). The order-47 hypothesis is explicit; the theorem is conditional."
+    - source: "One-step descent: 426 in thresholds 5 47 implies 406 in thresholds 5 46"
+      lean: "Five.descend"
+      module: "Solution"
+      status: "proved"
+      note: "Applies descend_thm (Five/Structure.lean)."
+    - source: "Lower bound at order 46: every m in thresholds 5 46 satisfies 406 <= m"
+      lean: "Five.Example.lower"
+      module: "Solution"
+      status: "proved"
+      note: "Applies lower_thm (Five/Structure.lean), from the 405-edge witness W."
+    - source: "Upper bound at order 46 under a small independence number: a triangle-free graph on Fin 46 with chromatic number at least 5 and no independent set of 20 vertices has at most 405 edges"
+      lean: "Five.smallSides"
+      module: "Solution"
+      status: "proved"
+      note: "Applies smallSides_thm (Five/Structure.lean)."
+    - source: "Cross-edge surplus: with s = R.card >= 8, expansion of P and Q and no two independent sets covering R, Cost G P Q R <= P.card * Q.card + s * (s - 4) - 1"
+      lean: "Five.surplus"
+      module: "Solution"
+      status: "proved"
+      note: "Applies surplus_thm (Five/Structure.lean)."
+    - source: "Main theorem (backing theorem of Five.exact46)"
+      lean: "Five.exact46_thm"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "One-step descent (backing theorem of Five.descend)"
+      lean: "Five.descend_thm"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Lower bound at order 46 (backing theorem of Five.Example.lower)"
+      lean: "Five.Example.lower_thm"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Upper bound at order 46 (backing theorem of Five.smallSides)"
+      lean: "Five.smallSides_thm"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Cross-edge surplus (backing theorem of Five.surplus)"
+      lean: "Five.surplus_thm"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "The witness graph W needs at least five colours"
+      lean: "Five.Example.chrom"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "The witness graph W is triangle-free"
+      lean: "Five.Example.free"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "The witness graph W has exactly 405 edges"
+      lean: "Five.Example.count"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "The Mycielski step raises the chromatic number: Impossible k n g implies Impossible (k+1) (2n+1) (step n g)"
+      lean: "Five.Example.raise"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Degree-sum inequality: if every edge has endpoint degree sum at most m within R, then 2(2k+1) cut G R R <= m cut G R R + 2 R.card (k(k+1))"
+      lean: "Five.square_bound"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "A maximal pair of disjoint independent sets expands: Best G P Q R implies Exp G R P"
+      lean: "Five.Best.expand"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "A maximal pair of disjoint independent sets leaves a remainder that no two independent sets cover when the chromatic number is at least 5"
+      lean: "Five.Best.notTwo"
+      module: "Five.Structure"
+      status: "proved"
+    - source: "Membership transfer: G.edgeSet.ncard < m for every m in thresholds n when G is triangle-free and needs five colours"
+      lean: "Erdos1011.lower_transfer"
+      module: "Five.Pin"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib community, Lean FRO, the Formal Conjectures authors, the
+  maintainers of erdosproblems.com, and the authors of the prior work cited
+  above.

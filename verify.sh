@@ -4,24 +4,42 @@ cd "$(dirname "$0")"
 
 export PATH="${ELAN_HOME:-$HOME/.elan}/bin:$PATH"
 export PYTHONDONTWRITEBYTECODE=1
+export GIT_OPTIONAL_LOCKS=0
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
+
+echo "== checking that Challenge.lean copies the definitions word for word and states what Solution.lean proves (tools/check_statements.py)"
+python3 -I -B tools/check_statements.py
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
 
 if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   echo "== fetching Mathlib build cache"
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== building Lean modules (single-threaded, sequential)"
-LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Five.Pin
-LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Five.Structure
-LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Five
+echo "== elaborating Challenge.lean (exactly five deliberate sorry warnings, nothing else)"
+rc=0
+lake env lean Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
+cat "$tmp/challenge.log"
+[ "$rc" -eq 0 ] || { echo "FAIL: Challenge.lean did not elaborate (exit $rc)"; exit 1; }
+n_sorry="$(grep -cE "declaration uses .sorry." "$tmp/challenge.log" || true)"
+[ "$n_sorry" -eq 5 ] || { echo "FAIL: expected 5 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
+if grep -E "error|warning" "$tmp/challenge.log" | grep -Ev "declaration uses .sorry." | grep -q .; then
+  echo "FAIL: unexpected diagnostics in Challenge.lean"
+  exit 1
+fi
+echo "PASS: Challenge.lean elaborates with exactly the five statement holes"
 
-echo "== running Lean 4 gate (source scan, leanchecker kernel replay, 44-declaration axiom audit)"
-python3 tools/lean_gate.py \
+echo "== building the proof modules and Solution (single-threaded)"
+LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Five
+LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Solution
+
+echo "== running Lean 4 gate (source scan, leanchecker kernel replay, 49-declaration axiom audit)"
+python3 -B tools/lean_gate.py \
   --root "$PWD" \
   --module Five \
-  --module Five.Pin \
-  --module Five.Structure \
+  --module Solution \
   --theorem Erdos1011.upper_transfer \
   --theorem Erdos1011.lower_transfer \
   --theorem Five.Ind.sub \
@@ -41,6 +59,7 @@ python3 tools/lean_gate.py \
   --theorem Five.ind_small \
   --theorem Five.price \
   --theorem Five.ordered \
+  --theorem Five.surplus_thm \
   --theorem Five.surplus \
   --theorem Five.cut_univ \
   --theorem Five.square_bound \
@@ -51,6 +70,7 @@ python3 tools/lean_gate.py \
   --theorem Five.Best.total \
   --theorem Five.Best.size \
   --theorem Five.Best.dense \
+  --theorem Five.smallSides_thm \
   --theorem Five.smallSides \
   --theorem Five.succ_adj \
   --theorem Five.zero_adj \
@@ -58,21 +78,42 @@ python3 tools/lean_gate.py \
   --theorem Five.join_free \
   --theorem Five.matrixSum \
   --theorem Five.joined_count \
+  --theorem Five.descend_thm \
   --theorem Five.descend \
   --theorem Five.Example.raise \
   --theorem Five.Example.hard \
   --theorem Five.Example.chrom \
   --theorem Five.Example.free \
   --theorem Five.Example.count \
+  --theorem Five.Example.lower_thm \
   --theorem Five.Example.lower \
+  --theorem Five.exact46_thm \
   --theorem Five.exact46
 
+echo "== checking the types of the five public theorems in the kernel (tools/lean/CheckStatement.lean)"
+lake env lean tools/lean/CheckStatement.lean > "$tmp/statement.log" 2>&1 || { cat "$tmp/statement.log"; echo "FAIL: CheckStatement.lean did not elaborate"; exit 1; }
+cat "$tmp/statement.log"
+if grep -qE "(^|[^a-zA-Z])error" "$tmp/statement.log"; then echo "FAIL: errors in CheckStatement.lean"; exit 1; fi
+n_ax=0
+for thm in Five.surplus Five.smallSides Five.descend Five.Example.lower Five.exact46; do
+  axline="$(grep -F "' depends on axioms" "$tmp/statement.log" | grep -F "$thm" || true)"
+  case "$axline" in
+    *"' depends on axioms: ["*"]"*)
+      extra="$(printf '%s' "$axline" | sed -E 's/.*\[//; s/\].*//' | tr -d ' ' | tr ',' '\n' | grep -vxE 'propext|Classical.choice|Quot.sound' || true)"
+      [ -z "$extra" ] || { echo "FAIL: unexpected axioms for $thm: $extra"; exit 1; } ;;
+    *) echo "FAIL: no axiom line for $thm"; exit 1 ;;
+  esac
+  n_ax=$((n_ax+1))
+done
+[ "$n_ax" -eq 5 ] || { echo "FAIL: expected 5 axiom lines, found $n_ax"; exit 1; }
+echo "PASS: the five public theorems have their expected types and only standard axioms"
+
 echo "== verifying certificate.json regeneration from generate.py"
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
-(cd "$tmp" && python3 "$OLDPWD/generate.py")
+( cd "$tmp" && python3 "$OLDPWD/generate.py" )
 cmp -s "$tmp/certificate.json" certificate.json
 echo "PASS: generate.py reproduces certificate.json byte-for-byte"
 
 echo "== running standalone finite checker and negative-control self-tests"
 python3 -O check.py --self-test
+
+echo "RESULT: PASS"

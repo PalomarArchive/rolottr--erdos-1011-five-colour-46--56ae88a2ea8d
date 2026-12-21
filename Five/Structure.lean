@@ -1,8 +1,25 @@
-import Five.Pin
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Five.Pin
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+/-!
+# Structure (Erdős Problem #1011)
+
+The order-46 descent and sharpness witness for the five-colour triangle threshold, over the
+`Erdos1011.thresholds` definition of `Five/Pin.lean`.
+
+The five headline theorems keep their public names and are declared in `Solution.lean`, each
+from its backing theorem here: `Five.surplus` (`surplus_thm`), `Five.smallSides`
+(`smallSides_thm`), `Five.descend` (`descend_thm`), `Five.Example.lower`
+(`Five.Example.lower_thm`) and `Five.exact46` (`Five.exact46_thm`). `Challenge.lean` states the
+same five theorems against Mathlib alone, with the definitions they mention.
+-/
+
+@[expose] public section
 
 open Finset SimpleGraph
 namespace Five
@@ -70,6 +87,7 @@ omit [DecidableEq V] [DecidableRel G.Adj] in
 def Exp (G : SimpleGraph V) (R P : Finset V) :=
   ∀ I ⊆ R, Ind G I → I.card ≤ (hit G P I).card
 
+omit [DecidableRel G.Adj] in
 /-- Each row of an inclusion-minimal expansion system belongs to a tight constraint. -/
 theorem thin (h : Exp G R P) :
     ∃ X ⊆ P, Exp G R X ∧ X.card ≤ R.card := by
@@ -143,6 +161,7 @@ theorem loss (ht : G.CliqueFree 3) (he : Exp G R Q) (P : Finset V) :
 def Cost (G : SimpleGraph V) [DecidableRel G.Adj] (P Q R : Finset V) :=
   cut G P Q + cut G P R + cut G Q R
 
+omit [DecidableEq V] in
 theorem swapCost (G : SimpleGraph V) [DecidableRel G.Adj] (P Q R : Finset V) :
     Cost G P Q R = Cost G Q P R := by
   unfold Cost
@@ -353,7 +372,7 @@ theorem ordered (ht : G.CliqueFree 3) (hn : NoTwo G R)
     omega
 
 /-- Uniform surplus estimate, with no distinctness requirement on labels. -/
-theorem surplus (ht : G.CliqueFree 3) (hn : NoTwo G R)
+theorem surplus_thm (ht : G.CliqueFree 3) (hn : NoTwo G R)
     (hp : Exp G R P) (hq : Exp G R Q) (hs : 8 ≤ R.card) :
     Cost G P Q R ≤ P.card*Q.card + (R.card*(R.card-4)-1) := by
   rcases le_total (topRows G R Q).card (topRows G R P).card with h|h
@@ -443,6 +462,7 @@ theorem Best.swap (h : Best G P Q R) : Best G Q P R :=
     rw [add_comm Q.card]
     exact h.best _ _ l r d⟩
 
+omit [DecidableRel G.Adj] in
 theorem Best.expand (h : Best G P Q R) : Exp G R P := by
   intro I hs hi
   have hdis (x : V) (hx : x ∈ I) : x ∉ P ∧ x ∉ Q := by
@@ -516,10 +536,10 @@ theorem Best.dense (h : Best G P Q R) (ht : G.CliqueFree 3)
     (hc : 5 ≤ G.chromaticNumber) (hs : 8 ≤ R.card) :
     2*G.edgeSet.ncard ≤ 2*(P.card*Q.card + (R.card*(R.card-4)-1)) + cut G R R := by
   rw [← cut_univ,h.total]
-  have := surplus ht (h.notTwo hc) h.expand h.swap.expand hs
+  have := surplus_thm ht (h.notTwo hc) h.expand h.swap.expand hs
   omega
 
-theorem smallSides {G : SimpleGraph (Fin 46)} (ht : G.CliqueFree 3)
+theorem smallSides_thm {G : SimpleGraph (Fin 46)} (ht : G.CliqueFree 3)
     (hc : 5 ≤ G.chromaticNumber)
     (hs : ∀ A : Finset (Fin 46), Ind G A → A.card ≤ 19) : G.edgeSet.ncard ≤ 405 := by
   classical
@@ -618,12 +638,12 @@ theorem joined_count (G : SimpleGraph (Fin n)) (A : Finset (Fin n)) :
   omega
 
 /-- Descend by one at order 46. The upper bound at order 47 is an explicit input. -/
-theorem descend (prev : 426 ∈ Erdos1011.thresholds 5 47) :
+theorem descend_thm (prev : 426 ∈ Erdos1011.thresholds 5 47) :
     406 ∈ Erdos1011.thresholds 5 46 := by
   apply Erdos1011.upper_transfer (U := 405)
   intro G hc ht
   by_cases hs : ∀ A : Finset (Fin 46), Ind G A → A.card ≤ 19
-  · exact smallSides ht hc hs
+  · exact smallSides_thm ht hc hs
   push Not at hs
   obtain ⟨A,ha,hl⟩ := hs
   let f : G →g joinOne G A := ⟨Fin.succ,fun {_ _} h => (succ_adj _ _ _ _).mpr h⟩
@@ -732,13 +752,16 @@ theorem count : W.edgeSet.ncard = 405 := by
   rw [← coe_edgeFinset,Set.ncard_coe_finset]
   decide +kernel
 
-theorem lower {m : ℕ} (hm : m ∈ Erdos1011.thresholds 5 46) : 406 ≤ m := by
+theorem lower_thm {m : ℕ} (hm : m ∈ Erdos1011.thresholds 5 46) : 406 ≤ m := by
   have := Erdos1011.lower_transfer W chrom free hm
   rw [count] at this
   omega
 
 end Five.Example
 
-theorem Five.exact46 (prev : 426 ∈ Erdos1011.thresholds 5 47) :
+/-- The exact five-colour triangle threshold at order 46, given the order-47 upper bound. -/
+theorem Five.exact46_thm (prev : 426 ∈ Erdos1011.thresholds 5 47) :
     IsLeast (Erdos1011.thresholds 5 46) 406 :=
-  ⟨Five.descend prev,fun _ hm => Five.Example.lower hm⟩
+  ⟨Five.descend_thm prev,fun _ hm => Five.Example.lower_thm hm⟩
+
+end

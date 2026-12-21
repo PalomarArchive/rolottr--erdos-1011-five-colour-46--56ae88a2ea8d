@@ -13,8 +13,22 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+
+/-!
+# Pin (Erdős Problem #1011)
+
+The upstream definition `Erdos1011.thresholds`, copied word for word from
+`FormalConjectures/ErdosProblems/1011.lean` of google-deepmind/formal-conjectures at commit
+`ecc6eb8fff91580c0a16ad135adae1d1323b2c35` (see `NOTICE`), followed by the two local transfer
+lemmas `upper_transfer` and `lower_transfer`. `Challenge.lean` repeats the definition.
+-/
+
+@[expose] public section
+
 namespace Erdos1011
 
 open SimpleGraph
@@ -36,3 +50,5 @@ theorem lower_transfer {n : ℕ} (G : SimpleGraph (Fin n))
   lt_of_not_ge fun he => hm G he hc ht
 
 end Erdos1011
+
+end
