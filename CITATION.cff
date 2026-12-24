@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Order-46 Descent and Sharpness Witness for the Five-Colour Triangle Threshold (Erdős Problem #1011)"
+title: "Order-46 Five-Colour Triangle Threshold: Descent, Sharpness Witness and Order-47 Bridge (Erdős Problem #1011)"
 type: software
-version: "0.2.0"
-date-released: "2026-12-21"
+version: "0.3.0"
+date-released: "2026-12-24"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-1011-five-colour-46"
 authors:
@@ -12,16 +12,26 @@ authors:
     email: nmartini.dev@gmail.com
     alias: "rolottr"
 abstract: >-
-  Lean 4 kernel-verified descent and sharpness witness at order n = 46 for the r = 5 case of
-  Erdős Problem #1011. Unconditionally proves the 405-edge triangle-free 5-chromatic witness
-  lower bound (Five.Example.lower), the small-independence upper bound at order 46
-  (Five.smallSides), the cross-edge pricing bound behind it (Five.surplus), and the one-step
-  descent implication 426 in Erdos1011.thresholds 5 47 -> 406 in Erdos1011.thresholds 5 46
-  (Five.descend). Conditionally on the explicit hypothesis 426 in Erdos1011.thresholds 5 47,
-  proves IsLeast (Erdos1011.thresholds 5 46) 406 (Five.exact46). The five headline theorems
-  are stated in Challenge.lean and proved in Solution.lean (version 0.2.0, Lean and Mathlib
-  v4.37.0) for registry comparison. Orders 25..45 for r = 5 and the general open Erdős
-  Problem #1011 remain open.
+  Lean 4 kernel-verified order-46 case for the r = 5 case of Erdős Problem
+  #1011, unconditional: IsLeast (Erdos1011.thresholds 5 46) 406 (Five.exact46).
+  Proved in this repository alone over Mathlib: the 405-edge triangle-free
+  5-chromatic witness lower bound (Five.Example.lower), the small-independence
+  upper bound at order 46 (Five.smallSides), the upper bound of 424 edges at
+  order 47 for residual sizes at least 8 (Five.sides47), the cross-edge
+  pricing bound behind them (Five.surplus), and the one-step descent
+  426 in Erdos1011.thresholds 5 47 -> 406 in Erdos1011.thresholds 5 46
+  (Five.descend), and the conditional form of the exact threshold that
+  versions 0.1.0 and 0.2.0 carried (Five.exact46_of_at47). The order-47
+  input 426 in Erdos1011.thresholds 5 47 (Five.at47_thm) is the instance at
+  n = 47 of the registered theorem of Prabhav Agrawal for n >= 47
+  (PALOMAR-2026-11-28-000008), imported as a pinned Lake dependency rather
+  than proved here; it is used only by Five.exact46. The seven compared
+  theorems are stated in Five46/Challenge.lean and proved in
+  Five46/Solution.lean (version 0.3.0, Lean and Mathlib v4.37.0) for
+  registry comparison. For r = 5 the orders 25..43 remain open, orders 44
+  and 45 are claimed by a record of 24 December 2026 (Zenodo
+  10.5281/zenodo.25587089, not checked here), and the general Erdős
+  Problem #1011 remains open.
 keywords:
   - Erdős problems
   - Erdős #1011

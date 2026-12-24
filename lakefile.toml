@@ -1,7 +1,15 @@
 name = "five"
-version = "0.2.0"
-defaultTargets = ["Five", "Challenge", "Solution"]
+version = "0.3.0"
+defaultTargets = ["Five", "Five46"]
 
+[[require]]
+name = "erdos1011_five_colour"
+git = "https://github.com/prabhavag/erdos-1011-five-colour.git"
+rev = "0eb5c08ac5909a32636510b4889da15cab99e0dc"
+
+# mathlib comes last on purpose: Lake lets the revisions inherited from the last requirement take
+# precedence, so the nine packages stay at the revisions of Mathlib v4.37.0 (the manifest of 0.2.0)
+# rather than at the older ones pinned by the registered proof's own manifest.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
@@ -10,8 +18,9 @@ rev = "v4.37.0"
 [[lean_lib]]
 name = "Five"
 
+# The Comparator pair sits under a prefix of our own. The registered proof's package has top-level
+# `Challenge` and `Solution` modules as well, and a compared module whose top-level name a
+# dependency also defines is looked for inside that dependency.
 [[lean_lib]]
-name = "Challenge"
-
-[[lean_lib]]
-name = "Solution"
+name = "Five46"
+roots = ["Five46.Challenge", "Five46.Solution"]

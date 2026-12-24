@@ -12,11 +12,12 @@ public import Mathlib.Tactic.Ring
 The order-46 descent and sharpness witness for the five-colour triangle threshold, over the
 `Erdos1011.thresholds` definition of `Five/Pin.lean`.
 
-The five headline theorems keep their public names and are declared in `Solution.lean`, each
-from its backing theorem here: `Five.surplus` (`surplus_thm`), `Five.smallSides`
-(`smallSides_thm`), `Five.descend` (`descend_thm`), `Five.Example.lower`
-(`Five.Example.lower_thm`) and `Five.exact46` (`Five.exact46_thm`). `Challenge.lean` states the
-same five theorems against Mathlib alone, with the definitions they mention.
+Four of the compared theorems keep their public names and are declared in `Five46/Solution.lean`,
+each from its backing theorem here: `Five.surplus` (`surplus_thm`), `Five.smallSides`
+(`smallSides_thm`), `Five.descend` (`descend_thm`) and `Five.Example.lower`
+(`Five.Example.lower_thm`). The conditional implication `Five.exact46_of_at47` is declared there
+from `Five.exact46_thm` here as well. `Five46/Challenge.lean` states these theorems against Mathlib
+alone, with the definitions they mention.
 -/
 
 @[expose] public section

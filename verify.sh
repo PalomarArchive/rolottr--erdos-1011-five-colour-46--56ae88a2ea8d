@@ -7,7 +7,7 @@ export PYTHONDONTWRITEBYTECODE=1
 export GIT_OPTIONAL_LOCKS=0
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 
-echo "== checking that Challenge.lean copies the definitions word for word and states what Solution.lean proves (tools/check_statements.py)"
+echo "== checking that Five46/Challenge.lean copies the definitions word for word and states what Five46/Solution.lean proves (tools/check_statements.py)"
 python3 -I -B tools/check_statements.py
 
 tmp="$(mktemp -d)"
@@ -18,28 +18,28 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== elaborating Challenge.lean (exactly five deliberate sorry warnings, nothing else)"
+echo "== elaborating Five46/Challenge.lean (exactly seven deliberate sorry warnings, nothing else)"
 rc=0
-lake env lean Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
+lake env lean Five46/Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
 cat "$tmp/challenge.log"
-[ "$rc" -eq 0 ] || { echo "FAIL: Challenge.lean did not elaborate (exit $rc)"; exit 1; }
+[ "$rc" -eq 0 ] || { echo "FAIL: Five46/Challenge.lean did not elaborate (exit $rc)"; exit 1; }
 n_sorry="$(grep -cE "declaration uses .sorry." "$tmp/challenge.log" || true)"
-[ "$n_sorry" -eq 5 ] || { echo "FAIL: expected 5 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
+[ "$n_sorry" -eq 7 ] || { echo "FAIL: expected 7 sorry warnings in Five46/Challenge.lean, found $n_sorry"; exit 1; }
 if grep -E "error|warning" "$tmp/challenge.log" | grep -Ev "declaration uses .sorry." | grep -q .; then
-  echo "FAIL: unexpected diagnostics in Challenge.lean"
+  echo "FAIL: unexpected diagnostics in Five46/Challenge.lean"
   exit 1
 fi
-echo "PASS: Challenge.lean elaborates with exactly the five statement holes"
+echo "PASS: Five46/Challenge.lean elaborates with exactly the seven statement holes"
 
-echo "== building the proof modules and Solution (single-threaded)"
+echo "== building the proof modules and Five46/Solution (single-threaded)"
 LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Five
-LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Solution
+LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Five46.Solution
 
-echo "== running Lean 4 gate (source scan, leanchecker kernel replay, 49-declaration axiom audit)"
+echo "== running Lean 4 gate (source scan, leanchecker kernel replay, 55-declaration axiom audit)"
 python3 -B tools/lean_gate.py \
   --root "$PWD" \
   --module Five \
-  --module Solution \
+  --module Five46.Solution \
   --theorem Erdos1011.upper_transfer \
   --theorem Erdos1011.lower_transfer \
   --theorem Five.Ind.sub \
@@ -72,6 +72,9 @@ python3 -B tools/lean_gate.py \
   --theorem Five.Best.dense \
   --theorem Five.smallSides_thm \
   --theorem Five.smallSides \
+  --theorem Five.sides47_of_best \
+  --theorem Five.sides47_thm \
+  --theorem Five.sides47 \
   --theorem Five.succ_adj \
   --theorem Five.zero_adj \
   --theorem Five.adj_zero \
@@ -88,15 +91,20 @@ python3 -B tools/lean_gate.py \
   --theorem Five.Example.lower_thm \
   --theorem Five.Example.lower \
   --theorem Five.exact46_thm \
-  --theorem Five.exact46
+  --theorem Five.at47_thm \
+  --theorem Five.exact46_bridge_thm \
+  --theorem Five.exact46 \
+  --theorem Five.exact46_of_at47
 
-echo "== checking the types of the five public theorems in the kernel (tools/lean/CheckStatement.lean)"
+echo "== checking the types of the seven public theorems in the kernel (tools/lean/CheckStatement.lean)"
 lake env lean tools/lean/CheckStatement.lean > "$tmp/statement.log" 2>&1 || { cat "$tmp/statement.log"; echo "FAIL: CheckStatement.lean did not elaborate"; exit 1; }
 cat "$tmp/statement.log"
 if grep -qE "(^|[^a-zA-Z])error" "$tmp/statement.log"; then echo "FAIL: errors in CheckStatement.lean"; exit 1; fi
 n_ax=0
-for thm in Five.surplus Five.smallSides Five.descend Five.Example.lower Five.exact46; do
-  axline="$(grep -F "' depends on axioms" "$tmp/statement.log" | grep -F "$thm" || true)"
+for thm in Five.surplus Five.smallSides Five.sides47 Five.descend Five.Example.lower Five.exact46 Five.exact46_of_at47; do
+  # The name is quoted in the "#print axioms" line; matching the quotes keeps
+  # Five.exact46 from being satisfied by the line of Five.exact46_of_at47.
+  axline="$(grep -F "'$thm' depends on axioms" "$tmp/statement.log" || true)"
   case "$axline" in
     *"' depends on axioms: ["*"]"*)
       extra="$(printf '%s' "$axline" | sed -E 's/.*\[//; s/\].*//' | tr -d ' ' | tr ',' '\n' | grep -vxE 'propext|Classical.choice|Quot.sound' || true)"
@@ -105,8 +113,12 @@ for thm in Five.surplus Five.smallSides Five.descend Five.Example.lower Five.exa
   esac
   n_ax=$((n_ax+1))
 done
-[ "$n_ax" -eq 5 ] || { echo "FAIL: expected 5 axiom lines, found $n_ax"; exit 1; }
-echo "PASS: the five public theorems have their expected types and only standard axioms"
+[ "$n_ax" -eq 7 ] || { echo "FAIL: expected 7 axiom lines, found $n_ax"; exit 1; }
+echo "PASS: the seven public theorems have their expected types and only standard axioms"
+
+echo "== comparing Five46/Solution with Five46/Challenge (lake comparator --config comparator.json)"
+LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Five46
+LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake comparator --config comparator.json
 
 echo "== verifying certificate.json regeneration from generate.py"
 ( cd "$tmp" && python3 "$OLDPWD/generate.py" )

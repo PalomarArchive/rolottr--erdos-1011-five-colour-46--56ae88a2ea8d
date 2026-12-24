@@ -15,16 +15,24 @@ limitations under the License.
 -/
 module
 
+public import Thresholds
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 
 /-!
 # Pin (Erdős Problem #1011)
 
-The upstream definition `Erdos1011.thresholds`, copied word for word from
-`FormalConjectures/ErdosProblems/1011.lean` of google-deepmind/formal-conjectures at commit
-`ecc6eb8fff91580c0a16ad135adae1d1323b2c35` (see `NOTICE`), followed by the two local transfer
-lemmas `upper_transfer` and `lower_transfer`. `Challenge.lean` repeats the definition.
+The upstream definition `Erdos1011.thresholds`, imported from `Thresholds`: the module of the
+registered order-47 proof `prabhavag/erdos-1011-five-colour` that reproduces the definition and
+its docstring word for word from `FormalConjectures/ErdosProblems/1011.lean` of
+google-deepmind/formal-conjectures (see `NOTICE`). The two local transfer lemmas `upper_transfer`
+and `lower_transfer` follow. `Five46/Challenge.lean` repeats the definition from Mathlib alone, so that
+it depends on no other repository.
+
+Version 0.2.0 carried its own verbatim copy of the definition in this file. Version 0.3.0 imports
+the one constant instead, so that the theorems here, the bridge of `Five/Bridge.lean` and the
+imported order-47 theorem all speak about the same `thresholds`; `Five46/Challenge.lean` still states
+everything against its own copy, and the Comparator checks the two against each other.
 -/
 
 @[expose] public section
@@ -32,12 +40,6 @@ lemmas `upper_transfer` and `lower_transfer`. `Challenge.lean` repeats the defin
 namespace Erdos1011
 
 open SimpleGraph
-
-/-- Edge thresholds that force a triangle in every $n$-vertex graph of chromatic number at least
-$r$. -/
-def thresholds (r n : ℕ) : Set ℕ :=
-  {m | ∀ G : SimpleGraph (Fin n),
-    m ≤ G.edgeSet.ncard → r ≤ G.chromaticNumber → ¬ G.CliqueFree 3}
 
 theorem upper_transfer {n U : ℕ}
     (h : ∀ G : SimpleGraph (Fin n), 5 ≤ G.chromaticNumber →

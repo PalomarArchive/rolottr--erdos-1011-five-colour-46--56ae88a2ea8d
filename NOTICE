@@ -1,4 +1,5 @@
-Erdős Problem #1011 — Order-46 Descent and Sharpness Witness for the Five-Colour Triangle Threshold
+Erdős Problem #1011 — Order-46 Five-Colour Triangle Threshold: Descent, Sharpness Witness and
+Order-47 Bridge
 Copyright 2026 Nicolas Fernando Martini
 
 Original code, verification scripts, and Lean 4 proofs in this repository are
@@ -6,24 +7,38 @@ licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Third-party notice:
 
-Five/Pin.lean restates the namespace, open command, and `Erdos1011.thresholds` definition verbatim
-from google-deepmind/formal-conjectures:
-  https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean
-  Original file SHA-256: 0bccc86aec1596385ff60a7140308ddd0f365b7e0725e478e4f7584e62297cb6
-  Copyright 2026 The Formal Conjectures Authors.
-  Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
-  Modifications in Five/Pin.lean: the `module` header and `public import` lines of Lean's module
-  system were added, imports were narrowed to the two Mathlib graph modules required by
-  `thresholds`, and the open conjecture declarations were omitted. The `thresholds` definition
-  itself is preserved verbatim, followed by two local transfer lemmas (`upper_transfer` and
-  `lower_transfer`). `Challenge.lean` repeats the definition word for word so that it depends on
-  Mathlib only.
+1. The definition `Erdos1011.thresholds` (The Formal Conjectures Authors).
 
-External mathematical reference (not imported):
+   The constant is imported from the module `Thresholds` of the package in
+   paragraph 2, which reproduces the definition and its docstring word for word
+   from google-deepmind/formal-conjectures:
+     https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean
+     Original file SHA-256: 0bccc86aec1596385ff60a7140308ddd0f365b7e0725e478e4f7584e62297cb6
+   Copyright 2026 The Formal Conjectures Authors.
+   Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+   `Five46/Challenge.lean` repeats the definition word for word so that it
+   depends on Mathlib only. Versions 0.1.0 and 0.2.0 carried their own verbatim
+   copy of the definition in Five/Pin.lean; version 0.3.0 imports the one
+   constant instead.
 
-The conditional specialization `Five.exact46` takes `426 ∈ Erdos1011.thresholds 5 47` as an
-explicit Lean hypothesis. That order-47 upper membership is the n = 47 case of the five-colour
-threshold theorem proved for all n >= 47 by Prabhav Agrawal (`Erdos1011.Five.exact_ge47` /
-`Erdos1011.Five.sharp_triangle_threshold` in prabhavag/erdos-1011-five-colour, commit
-6cb08e892d89f24cc06ef20e1d5664482f6b8277, Palomar Registry PALOMAR-2026-11-28-000008). No code
-from that repository is copied or imported here.
+2. The five-colour triangle threshold from order 47 (Prabhav Agrawal).
+
+   Five/Pin.lean and Five/Bridge.lean import two modules of
+   prabhavag/erdos-1011-five-colour at commit
+   0eb5c08ac5909a32636510b4889da15cab99e0dc (Palomar Registry
+   PALOMAR-2026-11-28-000008), pinned unmodified in lakefile.toml and
+   lake-manifest.json:
+     results/erdos-1011-five-colour/lean/Proof/Thresholds.lean   (the definition)
+     results/erdos-1011-five-colour/lean/Proof/From47.lean       (Erdos1011.Five.exact_ge47)
+   Author: Prabhav Agrawal. Licensed under the Apache License, Version 2.0
+   (https://github.com/prabhavag/erdos-1011-five-colour/blob/0eb5c08ac5909a32636510b4889da15cab99e0dc/LICENSE).
+   The NOTICE of that package credits Kenta Kitamura's erdos-1011-lean for the
+   vendored R5Kernel modules and The Formal Conjectures Authors for the Mycielski
+   module; both are built as part of the dependency.
+
+   The imported theorem supplies `Five.at47_thm` (426 ∈ Erdos1011.thresholds 5 47),
+   and `Five.exact46` follows from it together with the descent and the witness of
+   this repository. None of that theorem is claimed as work of this repository; the
+   membership is an input to the proof and is not among the compared theorems. In
+   versions 0.1.0 and 0.2.0, `Five.exact46` took the order-47 membership as an
+   explicit hypothesis and nothing was imported.

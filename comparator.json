@@ -1,8 +1,10 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "Five46.Challenge",
+  "solution_module": "Five46.Solution",
   "theorem_names": [
     "Five.exact46",
+    "Five.sides47",
+    "Five.exact46_of_at47",
     "Five.descend",
     "Five.Example.lower",
     "Five.smallSides",
