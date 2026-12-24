@@ -7,16 +7,16 @@ export PYTHONDONTWRITEBYTECODE=1
 export GIT_OPTIONAL_LOCKS=0
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 
-echo "== checking that Five46/Challenge.lean copies the definitions word for word and states what Five46/Solution.lean proves (tools/check_statements.py)"
-python3 -I -B tools/check_statements.py
-
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
-  echo "== fetching Mathlib build cache"
+if [ ! -d ".lake/packages/mathlib/.lake/build" ] || [ ! -d ".lake/packages/erdos1011_five_colour" ]; then
+  echo "== fetching Lake packages and Mathlib build cache"
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
+
+echo "== checking that Five46/Challenge.lean copies the definitions word for word and states what Five46/Solution.lean proves (tools/check_statements.py)"
+python3 -I -B tools/check_statements.py
 
 echo "== elaborating Five46/Challenge.lean (exactly seven deliberate sorry warnings, nothing else)"
 rc=0
